@@ -36,12 +36,14 @@
 	<renderingProperty attr="contourColorScheme" name="Contour lines color scheme" description="Contour lines color scheme" type="string" possibleValues="white,yellow,green,orange,light_brown,brown,dark_brown,red,black" defaultValueDescription="default"/>
 	<renderingProperty attr="contourWidth" name="Contour lines width" description="Contour lines width" type="string" possibleValues="thin,medium,+,thick" defaultValueDescription="default"/>
 	<renderingProperty attr="contourDensity" name="Contour lines density" description="Contour lines density" type="string" possibleValues="low,medium_w,+,high" defaultValueDescription="default"/>
+	<renderingProperty attr="contourLabelDirection" name="Label direction" description="Label direction" type="string" possibleValues="uphill" defaultValueDescription="upright"/>
 	<renderingProperty attr="hideNatureReserveSymbol" name="Hide Nature Reserve Symbol" description="Hide Nature Reserve Symbol" type="boolean" possibleValues="" category="hide"/>
 	<renderingProperty attr="hideNatureReserveColor" name="Hide Nature Reserve Color" description="Hide Nature Reserve Color" type="boolean" possibleValues="" category="hide"/>
 	<renderingProperty attr="hidepathvisibility" name="Hide path visibility" description="Hide path visibility" type="boolean" possibleValues="" category="hide"/>
 	<renderingProperty attr="hidePOIpre-activated" name="hide POI pre-activated" description="hide POI pre-activated" type="boolean" possibleValues="" category="hide"/>
 	<renderingProperty attr="hidelanduseshader" name="Hide landuse shader" description="hide landuse shader" type="boolean" possibleValues="" category="hide"/>
-  <renderingProperty attr="hideHouseNumbers" name="Hide house numbers" description="Hide house numbers" type="boolean" possibleValues="" category="hide"/>
+	<renderingProperty attr="hideHouseNumbers" name="Hide house numbers" description="Hide house numbers" type="boolean" possibleValues="" category="hide"/>
+	
 
 	<renderingProperty attr="legend" name="Legend" type="boolean" possibleValues="" category="ui_hidden"/>
 
@@ -2778,7 +2780,7 @@
 			</switch>
 		</switch>
 
-		<switch tag="contour" value="elevation" nameTag="elevation" textOnPath="true" textBold="flase" textOrder="255" textHaloColor="#bbffffff" textHaloRadius="1" intersectionMargin="20">
+		<switch tag="contour" value="elevation" nameTag="elevation" textOnPath="true" textBold="false" textOrder="255" textHaloColor="#bbffffff" textHaloRadius="1" intersectionMargin="20">
 			<case minzoom="13" contourLines="11"/>
 			<case minzoom="13" contourLines="12"/>
 			<case minzoom="13" contourLines="13"/>
@@ -2807,15 +2809,16 @@
 					<case additional="contourtype=100m" textSize="12"/>
 					<case additional="contourtype=1000f" textSize="12"/>
 					<case additional="contourtype=200f" textSize="12"/>
-					<apply textOnPath="false" textColor="#000000" textOrder="250" textMinDistance="250"/>
+					<apply textOnPath="true" textColor="#000000" textOrder="250" textMinDistance="250"/>
 					<apply_if minzoom="16" textOnPath="true" textBold="true" textColor="#000000" textOrder="250" textMinDistance="150"/>
 					<apply_if nightMode="true" textColor="#BBBBBB"/>
 				</switch>
-				<case minzoom="14" maxzoom="15" additional="contourtype=50m" textOnPath="false" textColor="#000000" textSize="12" textMinDistance="200" textOrder="251"/>
+				<case minzoom="14" maxzoom="15" additional="contourtype=50m" textOnPath="true" textColor="#000000" textSize="12" textMinDistance="200" textOrder="251"/>
         <case minzoom="16" additional="contourtype=50m" textOnPath="true" textBold="true" textColor="#000000" textSize="12" textMinDistance="200" textOrder="160"/>
         <apply_if nightMode="true" textColor="#AAAAAA"/>
 				<apply_if nightMode="true" textHaloRadius=":1" textHaloColor="#aa333333"/>
 			</apply>
+			<apply_if contourLabelDirection="uphill" textTopSide="right"/>
 		</switch>
 
 		<switch>
@@ -4029,14 +4032,16 @@
 		<switch>
 			<case minzoom="16" tag="man_made" value="water_well" icon="topo_water_well" shield="topo_water_well_shield" iconOrder="91"/>
 			<case minzoom="14" tag="amenity" value="fountain" icon="amenity_fountain" shield="fountain_shield"/>
-			<case minzoom="14" tag="natural" value="spring" icon="topo_spring" shield="topo_spring_shield" iconVisibleSize="14" iconOrder="45"/>
+			<case minzoom="14" tag="natural" value="spring" icon="topo_spring" icon_4="topo_spring" shield="topo_spring_shield" iconVisibleSize="14" iconOrder="45"/>
 			<case minzoom="15" tag="amenity" value="drinking_water" icon="amenity_drinking_water" shield="blue_round_shield"/>
 			<case minzoom="18" tag="amenity" value="bench" icon="bench" shield="bench_shield" iconOrder="70"/>
 			<case minzoom="18" tag="amenity" value="lounger" icon="lounger" shield="lounger_shield" iconOrder="70"/>
 
 			<!--			<case minzoom="14" tag="natural" value="hot_spring" icon="natural_hot_spring" shield="white_blue_square_shield"/>
 			<case minzoom="14" tag="natural" value="geyser" icon="natural_geyser" shield="white_blue_square_shield">
-			</case>-->			<apply_if maxzoom="14" additional="drinking_water=no"   icon="" icon_2="" icon_3="" icon_4="" />
+			</case>-->
+
+			<apply_if maxzoom="14" additional="drinking_water=no"   icon="" icon_2="" icon_3="" icon_4="" />
 			<apply_if minzoom="14" additional="drinking_water=yes"  icon_2="topo_drinking_water_yes_map" />
 			<apply_if minzoom="14" additional="drinking_water=no"   icon_2="topo_drinking_water_no_map" />
 
@@ -4049,8 +4054,8 @@
 			
 			<apply_if minzoom="14" additional="covered=yes"         icon="seamark_notice_addition_toptriangle" />
 			<apply_if minzoom="14" additional="refitted=yes"        icon="seamark_notice_addition_toptriangle" />
-
 		</switch>
+		
 		<case minzoom="15" tag="waterway" value="waterfall" icon="topo_waterfall" shield="topo_waterfall_shield"/>
 		<case minzoom="15" tag="waterway" value="lock_gate" icon="waterway_lock_gate_small"/>
 
@@ -6135,6 +6140,7 @@
 			</apply_if>
 			<!-- new added: direct of slope from default sw state (contourlines.addon.render.xml) -->
 		</switch>
+
 		<switch engine_v1="false" strokeWidth="1.5">
 			<case minzoom="14" tag="natural" value="cliff" color="#737373" pathIcon="stroke_gray" pathIconStep="8"/>
 			<case minzoom="16" tag="natural" value="slope" color="#44bd6819" pathIcon="stroke_brown_right" pathIconStep="10">
